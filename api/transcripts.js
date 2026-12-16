@@ -457,7 +457,7 @@ async function fetchTranscripts({ ids, timestamps, debug, lang, mock: useMock })
 }
 
 // This endpoint has to be reachable cross-origin: the Chrome extension's content
-// script calls it from a youtube.com tab, not from youchop.app. Chrome extension
+// script calls it from a youtube.com tab, not from youchop.vercel.app. Chrome extension
 // host_permissions are meant to exempt such calls from CORS, but that exemption is
 // not something to rely on blind: with no Access-Control-Allow-Origin header at
 // all, and OPTIONS previously falling through to the 405 below, any fetch that

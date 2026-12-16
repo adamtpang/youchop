@@ -13,7 +13,7 @@ DRAFTS. Adam posts; nothing here has been posted. Marketing, not outreach.
 > none of them do is your whole back-catalog at once, they're all per-video.
 >
 > The free version does one video, on your own channel, right now, no card:
-> youchop.app/chop
+> youchop.vercel.app/chop
 >
 > Curious what it does with your oldest unchaptered upload.
 

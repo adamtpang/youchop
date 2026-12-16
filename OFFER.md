@@ -4,7 +4,7 @@ Updated 2026-07-28 (upgrade session: self-serve one-video chapterize).
 
 ## One-liner
 
-For **YouTube creators (and their editors)** who struggle with **back-catalogs and new uploads that have no searchable chapters**, **YouChop** is a **chapterization service** that **turns a video's transcript into ready-to-paste, topic-based description chapters** (and bulk-does up to 200 videos for $99). Unlike **monthly per-video tools ($19–39/mo) and generic YouTube auto-labels**, we **deliver editable Key Moments text you own forever, start free on one video at [/chop](https://youchop.app/chop)**.
+For **YouTube creators (and their editors)** who struggle with **back-catalogs and new uploads that have no searchable chapters**, **YouChop** is a **chapterization service** that **turns a video's transcript into ready-to-paste, topic-based description chapters** (and bulk-does up to 200 videos for $99). Unlike **monthly per-video tools ($19–39/mo) and generic YouTube auto-labels**, we **deliver editable Key Moments text you own forever, start free on one video at [/chop](https://youchop.vercel.app/chop)**.
 
 ## Price
 

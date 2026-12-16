@@ -40,7 +40,7 @@ locally too (see `api/channel-videos.js`'s keyless approach for the same tradeof
 page, it reads YouTube's own transcript panel via the DOM (see `extension/lib.js`). When
 the user is instead browsing a channel page (`youtube.com/@handle`, `/channel/UC.../videos`,
 etc.), the extension should detect that context and offer a "Chop this whole channel"
-action, rather than requiring the user to leave YouTube and go to `youchop.app/extract`'s
+action, rather than requiring the user to leave YouTube and go to `youchop.vercel.app/extract`'s
 separate "Whole channel" tab to do the equivalent.
 
 **Why this is non-trivial:** the extension's actual free win, reading captions straight out
@@ -58,7 +58,7 @@ once. So "Chop the whole channel" from a channel page necessarily means either:
   pattern (`/@handle`, `/channel/UC.../videos`, `/c/name`, `/user/name`) and injects a
   "Chop whole channel" button, similar to the existing per-video "Chop" button described in
   `extension/README.md`.
-- Clicking it should probably just deep-link to `youchop.app/extract` pre-filled with the
+- Clicking it should probably just deep-link to `youchop.vercel.app/extract` pre-filled with the
   current channel (reusing the already-built `loadChannelVideos` flow in `extract.html`),
   which is the fast, low-risk version, no new extraction logic in the extension itself.
 - A "true in-extension" version (path (b) above) is a bigger lift and duplicates what

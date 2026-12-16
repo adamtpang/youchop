@@ -1,7 +1,7 @@
 # repos.yaml v0 — see github.com/adamtpang/repo-protocol
-repo: youchop.app
+repo: youchop
 is: Bulk YouTube chapterization for a creator's entire back-catalog, priced against named competitors who charge per video.
-url: https://youchop.app
+url: https://youchop.vercel.app
 cluster: creator-tools
 
 provides:
@@ -22,11 +22,11 @@ stack: [vercel-functions, chrome-extension]
 
 kin:
   - repo: summon.company
-    why: tools/corpus.mjs is the extraction engine; every corpus in summon.company/knowledge (Vervaeke, Sequoia, Y Combinator, GDC, and dozens more) was built by running it. youchop.app is the extractor, summon.company is the destination.
+    why: tools/corpus.mjs is the extraction engine; every corpus in summon.company/knowledge (Vervaeke, Sequoia, Y Combinator, GDC, and dozens more) was built by running it. youchop is the extractor, summon.company is the destination.
   - repo: summon.guide
-    why: summon.guide's figure grounding (src/lib/figureSources.ts) is built from curated episodes youchop.app extracted, e.g. the John Vervaeke figure's 6 sourced episodes trace directly back to a youchop.app corpus run.
+    why: summon.guide's figure grounding (src/lib/figureSources.ts) is built from curated episodes youchop extracted, e.g. the John Vervaeke figure's 6 sourced episodes trace directly back to a youchop corpus run.
   - repo: skill.supply
-    why: skill.supply's research discipline (verifying claims like Naval Ravikant's actual words against a real transcript rather than a paraphrase) is exactly what tools/corpus.mjs is built for; skill.supply can pull a full channel or episode corpus through youchop.app instead of relying on search-snippet paraphrase for grounding
+    why: skill.supply's research discipline (verifying claims like Naval Ravikant's actual words against a real transcript rather than a paraphrase) is exactly what tools/corpus.mjs is built for; skill.supply can pull a full channel or episode corpus through youchop instead of relying on search-snippet paraphrase for grounding
   - repo: eyeland.cards
     why: Reciprocal of eyeland.cards' own edge here. tools/corpus.mjs extracted the full JelloApocalypse "Let's Make a Pokemon Game" pitch into eyeland.cards' game/research/, which is the primary source behind four of its DESIGN.md principles (6, 6a, 6b, 7) that were previously cited with no saved source. Same extractor-to-destination shape as the summon.company edge above, applied to game-design research instead of a knowledge corpus.
 

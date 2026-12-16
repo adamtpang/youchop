@@ -207,7 +207,7 @@ async function processChannel(channel, idx) {
   writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ channel: handle, name, generated: process.env.CORPUS_DATE || "", total_longform: totalLong, episodes: manifest }, null, 1), "utf8");
   const totalWords = have.reduce((s, m) => s + m.words, 0);
   let corpus = `# ${flat.channel || handle}, transcript corpus\n\n${have.length} episodes · ${totalWords.toLocaleString()} words · source: ${handle}\n` +
-    `Extracted with youchop.app. Each episode delimited by ====.\n` +
+    `Extracted with youchop.vercel.app. Each episode delimited by ====.\n` +
     `NOTE: the creator's copyrighted work, PRIVATE input for research/synthesis, not for republication.\n\n`;
   for (const m of have.sort((a, b) => a.rank - b.rank)) {
     const sp = findStaged(m.slug); if (!sp) continue;
@@ -295,7 +295,7 @@ async function processChannel(channel, idx) {
     writeFileSync(join(BR, "SETUP.md"),
 `# ${flat.channel || handle}, corpus brain
 
-${have.length} episodes, ${totalWords.toLocaleString()} words. Built with youchop.app.
+${have.length} episodes, ${totalWords.toLocaleString()} words. Built with youchop.vercel.app.
 You own this outright.
 
 ## Setup

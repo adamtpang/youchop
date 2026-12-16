@@ -7,7 +7,7 @@ Updated 2026-07-28 (upgrade session).
 **Paying Creator Channels (PCC):** channels that bought the $99 back-catalog pack or hold the $12/mo continuity sub.  
 Tagline: Real chapters for every YouTube video, description-ready for creators, native player UI for viewers (extension).
 
-Live: https://youchop.app · Free one-video: https://youchop.app/chop · Pack: https://youchop.app/creators
+Live: https://youchop.vercel.app · Free one-video: https://youchop.vercel.app/chop · Pack: https://youchop.vercel.app/creators
 
 ## Near-term proof milestone (next 14 days)
 

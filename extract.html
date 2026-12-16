@@ -471,10 +471,10 @@
       var txt0 = (withTs ? (t0.textTs || t0.text) : t0.text) || "(no transcript available)";
       return "# " + (t0.title || "YouTube transcript") + "\n" +
         "https://youtube.com/watch?v=" + t0.videoId + (t0.author ? "  ·  " + t0.author : "") + "\n" +
-        "# via youchop.app\n\n" + txt0 + "\n";
+        "# via youchop.vercel.app\n\n" + txt0 + "\n";
     }
     var head = "# Transcripts from " + (state.channel || "YouTube") + " (" + ts.length + " videos)\n" +
-      "# Pulled with youchop.app, each video delimited by ====\n\n";
+      "# Pulled with youchop.vercel.app, each video delimited by ====\n\n";
     var body = ts.map(function (t) {
       var text = withTs ? (t.textTs || t.text) : t.text;
       return "==== " + (t.title || t.videoId) + " ====\n" +

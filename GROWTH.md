@@ -7,7 +7,7 @@
 ```
 pick target channel → chop 3–5 of their most-viewed unchaptered videos (COGS $0.05–0.15)
 → email: "here are free chapters for your top videos, want the other 195 done for $99?"
-→ creator pastes chapters into DESCRIPTIONS (where a clickable youchop.app credit IS allowed)
+→ creator pastes chapters into DESCRIPTIONS (where a clickable youchop.vercel.app credit IS allowed)
 → pack sale → $12/mo continuity sub → lead list compounds
 ```
 
@@ -19,7 +19,7 @@ pick target channel → chop 3–5 of their most-viewed unchaptered videos (COGS
 ## Secondary loop, useful attributed shares (distribution experiment)
 
 - Default post-chop success screen = ready-to-paste timestamp block, opening with `0:00` (description-ready if the creator grabs it).
-- **Attribution carries the product URL and remains editable**: `⏱ Chapters by https://youchop.app`. The user sees the full block before copying and can edit or remove the attribution.
+- **Attribution carries the product URL and remains editable**: `⏱ Chapters by https://youchop.vercel.app`. The user sees the full block before copying and can edit or remove the attribution.
 - **Never reward a YouTube action.** No credit, feature, discount, or other incentive is tied to copying, pasting, commenting, liking, subscribing, or any other YouTube engagement. YouTube's developer policies explicitly prohibit direct or indirect rewards for adding comments.
 - The UI says *"Paste them yourself"* and never posts, opens a comment composer, or verifies a public action. A share must be useful and specific to the video, not repetitive promotion.
 - Honest math: k ≈ 0.05–0.2, a possible compounding CAC-free channel, **not** assumed virality. The real viewer-install engine is Chrome Web Store SEO: keyword title ("YouChop, AI Chapters & Timestamps for YouTube"), review velocity, and install velocity.

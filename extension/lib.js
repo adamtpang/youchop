@@ -3,7 +3,7 @@
  * The preferred paths run in the user's own browser on their own residential
  * IP, so YouTube serves captions normally. No API key or proxy is needed for
  * those paths. Explicit chapter generation sends the extracted transcript to
- * youchop.app; single-video extraction retains the hosted provider as a fallback.
+ * youchop.vercel.app; single-video extraction retains the hosted provider as a fallback.
  */
 
 /* `var`, not `const`, on purpose: the service worker re-runs this file inside tabs
@@ -1169,7 +1169,7 @@ var YC = {
     return result;
   },
 
-  /* Ask youchop.app to fetch it. Used when the local paths are unavailable. */
+  /* Ask youchop.vercel.app to fetch it. Used when the local paths are unavailable. */
   async fromApi(videoId, lang) {
     YC.trace("youchop.api.request", { videoId, lang: lang || "en" });
     const r = await fetch("https://youchop.vercel.app/api/transcripts", {
@@ -1231,7 +1231,7 @@ var YC = {
     return starts.every((start, index) => index === 0 || start - starts[index - 1] >= 10);
   },
 
-  /* Ask youchop.app to turn this video's transcript into paste-ready chapters.
+  /* Ask youchop.vercel.app to turn this video's transcript into paste-ready chapters.
      Only meaningful when hasChapters() is false; the endpoint itself re-checks
      server-side and refuses (cheaply, before spending transcript quota) if the
      video already has real chapters, so this stays correct even if the DOM
@@ -1344,7 +1344,7 @@ var YC = {
   },
 
   /* Tries, in order: YouTube's open transcript panel, the panel's same-origin
-     get_transcript continuation, the caption endpoint directly, then youchop.app.
+     get_transcript continuation, the caption endpoint directly, then youchop.vercel.app.
      The first three are free and local; only the final provider path spends quota. */
   async extract(videoId, format = "clean", lang = "en", onProgress = null, options = {}) {
     let meta = { videoId, title: document.title.replace(/ - YouTube$/, ""), author: "", duration: YC.videoDuration() };
@@ -1410,7 +1410,7 @@ var YC = {
 
     // If the panel is expanded but stuck on its continuation spinner, use the
     // exact same authenticated YouTube endpoint the panel was trying to call.
-    // This is still local and free, unlike the final youchop.app provider path.
+    // This is still local and free, unlike the final youchop.vercel.app provider path.
     if (!segs?.length) {
       const p = (f, m) => { if (onProgress) onProgress(f, 0, null, m); };
       p(0.3, "panel stalled, asking YouTube directly");
@@ -1463,11 +1463,11 @@ var YC = {
     }
 
     if (!segs) {
-      if (onProgress) onProgress(0.6, 0, null, "asking youchop.app (last resort)");
+      if (onProgress) onProgress(0.6, 0, null, "asking youchop.vercel.app (last resort)");
       try {
         const api = await YC.fromApi(videoId, lang);
-        if (!YC.usable(api.rows, "youchop_api")) throw new Error("youchop.app returned timestamps without words");
-        segs = api.rows; source = "youchop.app";
+        if (!YC.usable(api.rows, "youchop_api")) throw new Error("youchop.vercel.app returned timestamps without words");
+        segs = api.rows; source = "youchop.vercel.app";
         if (api.title) meta.title = api.title;
         if (api.author) meta.author = api.author;
       } catch (e) {
@@ -1489,7 +1489,7 @@ var YC = {
           `strategy: ${d.strategy}\n` +
           `YouTube transcript endpoint: ${YC.lastTranscriptNote || "not reached"}\n` +
           `captions: ${YC.lastCaptionNote || "not reached"}\n` +
-          `youchop.app: ${net ? "BLOCKED. Remove and re-add the extension so Chrome grants the new host permission (a plain reload does not always do it)." : String(e.message || e)}\n` +
+          `youchop.vercel.app: ${net ? "BLOCKED. Remove and re-add the extension so Chrome grants the new host permission (a plain reload does not always do it)." : String(e.message || e)}\n` +
           (d.timestampRowsFound === 0
             ? "No timestamped rows exist in the page at all, so the transcript is not open. Click Show transcript under the video, confirm you can see the lines, then click Chop."
             : "Timestamped rows exist but were not recognised; send this text.") +

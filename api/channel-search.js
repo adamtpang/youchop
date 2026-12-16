@@ -137,7 +137,7 @@ async function withKey(c, key) {
 }
 
 module.exports = async (req, res) => {
-  // Same public, credential-free endpoint whether called from youchop.app or,
+  // Same public, credential-free endpoint whether called from youchop.vercel.app or,
   // potentially, an extension surface, so answer any origin rather than assume one.
   res.setHeader("Access-Control-Allow-Origin", "*");
   const q = (req.query && (req.query.q || req.query.handle || req.query.channel)) || "";

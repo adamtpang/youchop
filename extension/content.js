@@ -242,7 +242,7 @@
       const via = res.source === "browser-cache" ? "saved transcript"
                 : res.source === "panel" || res.source === "youtube-transcript" ? "local, free"
                 : res.source === "captions" ? "captions"
-                : res.source === "local-whisper" ? "local audio transcription" : "via youchop.app";
+                : res.source === "local-whisper" ? "local audio transcription" : "via youchop.vercel.app";
       $("#yc-meta", el).textContent =
         `${res.meta.title.slice(0, 46)} · ${words.toLocaleString()} words · ~${Math.round(res.text.length / 4).toLocaleString()} tokens · ${via}`;
       out.value = YC.render(state.segs, state.meta, state.format);

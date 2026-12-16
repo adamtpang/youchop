@@ -99,7 +99,7 @@ can be copied or downloaded as clean text, timestamps, or Markdown with deep lin
 3. The caption endpoint directly. **Currently bot-gated:** `baseUrl` returns HTTP 200 with an
    *empty body* (no `pot` param, so PoToken blocks it). Kept as a cheap second try in case
    that changes.
-4. `youchop.app/api/transcripts`. Spends the server's provider quota, so it
+4. `youchop.vercel.app/api/transcripts`. Spends the server's provider quota, so it
    is the last resort rather than the default.
 
 In practice path 1 handles it, so **local extraction is free per use**.
@@ -140,7 +140,7 @@ zero-sized legacy headers left behind by YouTube's SPA are ignored.
 ### Chapters for comments or descriptions
 
 After a video transcript is extracted, **Make chapters** sends those already-extracted
-timestamp rows to `youchop.app/api/chapterize`. The API no longer fetches the transcript
+timestamp rows to `youchop.vercel.app/api/chapterize`. The API no longer fetches the transcript
 again, so this path does not spend TranscriptAPI credits. The server may send the text
 to Anthropic when its chapter engine is enabled. The attributed output is shown in an
 editable field and is copied only after another explicit click. YouChop never posts to
@@ -148,7 +148,7 @@ YouTube and grants no reward for copying, pasting, or commenting. The chapterize
 is shown only when the current video has no creator or automatic YouTube chapters. Long
 videos have no arbitrary chapter-count ceiling, and the server refuses a visibly incomplete local transcript
 instead of returning a partial chapter list. The optional attributed block ends with
-`⏱ Chapters by https://youchop.app`.
+`⏱ Chapters by https://youchop.vercel.app`.
 
 ### Failure diagnostics
 
@@ -181,7 +181,7 @@ key to `manifest.json` before publishing.
 
 No analytics and no YouChop account. Transcript paths 1 through 3 stay on YouTube and
 successful results may be retained on the user's device for up to 90 days. Path 4 sends
-the 11-character video id and requested language to youchop.app, where successful public
+the 11-character video id and requested language to youchop.vercel.app, where successful public
 provider results may be retained in the regional runtime cache for up to 30 days. Playlist
 listing sends the public playlist id. Chapter generation sends the extracted timestamp
-rows and basic public video metadata to youchop.app and, when enabled, Anthropic.
+rows and basic public video metadata to youchop.vercel.app and, when enabled, Anthropic.

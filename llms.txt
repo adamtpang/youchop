@@ -1,4 +1,4 @@
-# YouChop (youchop.app)
+# YouChop (youchop.vercel.app)
 
 > A Chrome extension that reads a YouTube video's transcript and renders real, clickable AI chapters right in YouTube's own player, plus a paid service that chapterizes a creator's whole back-catalog.
 

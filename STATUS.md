@@ -7,8 +7,8 @@ update-rule: Change claims only when dated evidence changes.
 -->
 
 **As of:** 2026-08-29  
-**Repository:** `youchop.app`  
-**Public surface:** https://youchop.app  
+**Repository:** `youchop`  
+**Public surface:** https://youchop.vercel.app  
 **Lifecycle:** Live self-serve activation, pre-customer  
 **Overall status:** One-video chapterization works end to end on real captions, but no external activation, description paste, or paid creator pack is recorded.
 
