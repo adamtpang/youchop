@@ -25,7 +25,8 @@ const chrome = candidates.find((path) => existsSync(path));
 if (!chrome) throw new Error("No Chromium browser found. Set CHROME to its path.");
 
 execFileSync(chrome, [
-  "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+  "--headless=new", "--disable-gpu", "--virtual-time-budget=10000", // let web fonts load
+  "--hide-scrollbars", "--force-device-scale-factor=1",
   "--window-size=1200,630", `--screenshot=${OUT}`, pathToFileURL(CARD).href,
 ], { stdio: "inherit" });
 
