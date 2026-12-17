@@ -13,27 +13,31 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="site.css" />
 <script data-posthog-fleet>(function(){if(window.__posthogFleet)return;window.__posthogFleet=1;var s=document.createElement('script');s.async=true;s.src='https://us-assets.i.posthog.com/static/array.js';s.onload=function(){if(!window.posthog||!window.posthog.init)return;window.posthog.init('phc_FCpCP9mIsb9IcxpX0Qqi6FmJ48sVvscAYIrZmtRHIq4',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',capture_pageview:'history_change',capture_pageleave:true,autocapture:false,disable_session_recording:true,disable_surveys:true,loaded:function(p){p.register({site:location.hostname})}});};document.head.appendChild(s);})();</script>
 </head>
 <body>
 
 
-<div class="site-header"><div class="wrap">
+<div class="glow" style="top:-200px; right:-100px; width:600px; height:500px; background:var(--red); opacity:.12"></div>
+<div class="glow" style="top:500px; left:-200px; width:500px; height:500px; background:var(--amber); opacity:.07"></div>
+
+<div class="wrap">
   <nav aria-label="Main navigation">
     <a class="wordmark" href="/" aria-label="YouChop home">You<span class="blade"></span>Chop</a>
     <div class="navlinks">
-      <a href="/extract" aria-current="page">Get transcript</a>
       <a href="/chop">Make chapters</a>
-      <a href="/creators">For creators</a>
+      <a href="/extract" aria-current="page">Get transcript</a>
+      <a href="/creators" class="creator-link">For creators</a>
     </div>
   </nav>
-</div></div>
-<div class="wrap">
 
   <header class="tool-hero">
     <div class="kicker">YouTube transcripts</div>
-    <h1 class="tool-title">Your video, as text.</h1>
+    <h1 class="tool-title">Paste a YouTube link. Get the <span class="chopword">transcript</span>.</h1>
     <p class="sub tool-sub">Paste a YouTube link to get its transcript. Read it here, copy the text, or keep a Markdown file.</p>
 
     <div class="mode-tabs">

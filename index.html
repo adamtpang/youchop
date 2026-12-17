@@ -21,6 +21,9 @@
 <meta name="twitter:description" content="Paste a YouTube link and get its transcript. Copy clean text, download Markdown, or make editable chapters. No extension needed." />
 <meta name="twitter:image" content="https://youchop.vercel.app/og.png?v=1" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="site.css" />
 <script type="application/ld+json">
 [
@@ -58,64 +61,104 @@
 </head>
 <body>
 
+<div class="glow" style="top:-200px; right:-100px; width:600px; height:500px; background:var(--red); opacity:.14"></div>
+<div class="glow" style="top:600px; left:-200px; width:500px; height:500px; background:var(--amber); opacity:.08"></div>
 
-<div class="site-header"><div class="wrap">
+<div class="wrap">
   <nav aria-label="Main navigation">
     <a class="wordmark" href="/" aria-label="YouChop home">You<span class="blade"></span>Chop</a>
     <div class="navlinks">
-      <a href="/extract">Get transcript</a>
       <a href="/chop">Make chapters</a>
-      <a href="/creators">For creators</a>
+      <a href="/extract">Get transcript</a>
+      <a href="/creators" class="creator-link">For creators</a>
     </div>
   </nav>
-</div></div>
-<div class="wrap">
 
   <header class="hero">
-    <div class="hero-copy">
-      <div class="kicker">Less scrubbing. More understanding.</div>
-      <h1>Keep the words.<br><span class="hero-muted">Find the idea.</span></h1>
-      <p class="sub">Turn a YouTube video into a transcript you can read, search, and make your own notes from.</p>
-      <div class="cta-row">
-        <a class="btn btn-red" id="transcript-cta" href="/extract">Get a transcript <span aria-hidden="true">↗</span></a>
-        <a class="hero-secondary" href="/chop">Make chapters <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="microcopy">No account. No extension. Just a link.</p>
+    <h1>Give any YouTube video <span class="chopword">chapters</span>. Instantly.</h1>
+    <p class="sub">YouChop reads the transcript and drafts <strong>timestamped chapters you can edit</strong> and paste into the description. YouTube turns them into real, clickable chapters on the seekbar.</p>
+    <div class="cta-row">
+      <a class="btn btn-red" href="/chop">Chapterize a video</a>
+      <a class="creator-hint" id="transcript-cta" href="/extract">Or just get the transcript →</a>
     </div>
-    <div class="transcript-preview" aria-label="Interactive transcript example">
-      <div class="preview-heading"><span class="preview-mark" aria-hidden="true">≋</span><div><h2>A little clarity goes a long way.</h2><p>Example transcript · 3 passages</p></div></div>
-      <fieldset class="preview-switch"><legend class="sr-only">Example transcript format</legend>
-        <label><input type="radio" name="preview-format" value="clean" checked><span>Clean text</span></label>
-        <label><input type="radio" name="preview-format" value="timed"><span>Timestamps</span></label>
-      </fieldset>
-      <div class="preview-passages" id="preview-passages">
-        <p><span class="preview-time" hidden>0:00</span><span>Good ideas rarely arrive in a straight line. Sometimes you need to read the words to find the thread.</span></p>
-        <p><span class="preview-time" hidden>0:24</span><span>A transcript gives you room to pause. Notice a detail. Connect it to something you already know.</span></p>
-        <p><span class="preview-time" hidden>0:48</span><span>Then take the part that matters with you.</span></p>
+    <p class="microcopy">free · no sign-up · works on videos with captions · <a href="/creators" style="color:inherit">for creators</a></p>
+
+    <!-- ======= the live demo: a seekbar getting chopped ======= -->
+    <div class="player" id="demo" aria-label="Animated demo: a YouTube video gaining chapters">
+      <div class="screen">
+        <span class="vtitle">Deep dive: how container ships actually work</span>
+        <div class="playbtn"></div>
+        <span class="vlen mono">2:14:07</span>
+        <button class="chopbtn" tabindex="-1" aria-hidden="true"><span class="dot"></span>Chapterize</button>
       </div>
-      <div class="preview-footer"><span>Illustrative sample</span><span>Ready to read <span aria-hidden="true">✓</span></span></div>
+      <div class="bar-zone">
+        <div class="seekbar">
+          <div class="seg-track" id="track"></div>
+          <div class="chopline"></div>
+          <div class="playhead" id="playhead" style="left:4%"></div>
+          <div class="chapchip" id="chip"><span class="t">59:00</span><span class="n">Why ports are the bottleneck</span></div>
+        </div>
+      </div>
+      <div class="chaplist" id="chaplist"></div>
     </div>
+    <p class="demo-caption">watch: <span class="stage" id="stagelabel">a 2-hour video with no chapters</span></p>
   </header>
+</div>
+
+<div class="problem">
+  <div class="wrap">
+    <p class="reveal">Most long videos never get chapters. So you <span class="scrub">scrub blind</span> through a 2-hour podcast looking for the one part you came for.</p>
+  </div>
 </div>
 
 <div class="wrap">
   <section id="how">
     <div class="kicker">How it works</div>
-    <h2>From a video link to text you can use.</h2>
+    <h2 class="reveal">Three steps between you and a navigable video.</h2>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Paste a YouTube link</h3><p>Open <a href="/extract">Get transcript</a> and paste the video URL. Single video is selected by default.</p></div>
-      <div class="step"><div class="num">2</div><h3>Read the transcript</h3><p>YouChop retrieves available captions. Choose clean text or request timestamps when the source supplies them.</p></div>
-      <div class="step"><div class="num">3</div><h3>Copy or download</h3><p>Copy the result to your notes or AI tool, or keep a Markdown file. Recent extractions are saved in this browser.</p></div>
+      <div class="step reveal"><div class="num">1</div><h3>Paste a YouTube link</h3><p>Any video with captions. If it already has chapters, <strong>YouChop tells you</strong> instead of making a second set.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Get a chapter draft</h3><p>YouChop reads the transcript and builds <strong>timestamps and titles</strong> across the whole video.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Edit, copy, paste</h3><p>Fix any title, then paste the list into the description. Chapters show up <strong>right on YouTube's own seekbar</strong>.</p></div>
     </div>
   </section>
-  <section id="tools">
-    <div class="kicker">Two web tools</div>
-    <h2>The words, or a way through them.</h2>
+
+  <section id="native">
+    <div class="kicker">Why it feels native</div>
+    <h2 class="reveal">Not a sidebar. Not a summary panel.</h2>
     <div class="native-grid">
-      <div class="native-card"><h3>Get transcripts</h3><p>Extract one video, paste a list, or browse a channel. Available transcripts become readable text with source links.</p><p style="margin-top:20px"><a class="btn btn-red" href="/extract">Get transcript →</a></p></div>
-      <div class="native-card"><h3>Make chapters</h3><p>Turn a transcript into editable chapter timestamps for a video without existing chapters. Review the draft and copy it into your description yourself.</p><p style="margin-top:20px"><a class="btn btn-ghost" href="/chop">Make chapters →</a></p></div>
+      <div class="native-card them reveal">
+        <span class="tag">Summary tools</span>
+        <h3>A panel next to the video</h3>
+        <p>A wall of text beside the player. You read <em>about</em> the video instead of navigating it.</p>
+      </div>
+      <div class="native-card us reveal">
+        <span class="tag">YouChop</span>
+        <h3>Chapters in YouTube's own UI</h3>
+        <p>Seekbar segments, the chapter list, hover titles. Once the timestamps are in the description, everyone who watches gets them.</p>
+      </div>
     </div>
   </section>
+
+  <section id="creators-band">
+    <div class="creator-band reveal">
+      <div>
+        <h3>Creator with a back-catalog full of unchaptered videos?</h3>
+        <p>We can chapter the whole catalog for you and hand back editable text to paste into your descriptions.</p>
+      </div>
+      <a class="btn btn-amber" href="/creators">See the creator offer →</a>
+    </div>
+  </section>
+
+  <section id="extract-band">
+    <div class="creator-band reveal" style="background:linear-gradient(120deg, var(--red-dim), transparent 60%), var(--panel); border-color:#3a1f1a">
+      <div>
+        <h3>Or feed a whole channel to your AI.</h3>
+        <p>Point YouChop at any YouTube channel, pull <span class="red">the transcripts it has captions for</span>, and copy-paste them straight into Claude, ChatGPT, or Cursor.</p>
+      </div>
+      <a class="btn btn-red" href="/extract">Try Channel → Text →</a>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="kicker">Good to know</div>
     <h2>Before you paste a link.</h2>
@@ -127,10 +170,13 @@
       <details><summary>Can I extract a whole channel?</summary><p>The transcript tool includes channel and list modes. Coverage depends on available captions and provider limits; some videos may be missing. Use source links to check the original videos.</p></details>
     </div>
   </section>
+</div>
+
+<div class="wrap">
   <section class="final">
-    <h2>Start with one video.</h2>
-    <div class="cta-row"><a class="btn btn-red" href="/extract">Get a YouTube transcript →</a></div>
-    <p class="microcopy">No extension needed.</p>
+    <h2 class="reveal">That video you're avoiding because it's 2 hours with no chapters? Fix it now.</h2>
+    <div class="cta-row"><a class="btn btn-red" href="/chop">Chapterize a video</a></div>
+    <p class="microcopy">free · no sign-up</p>
   </section>
 </div>
 
@@ -152,13 +198,102 @@
 
 <script>
 (function () {
-  document.querySelectorAll('[name="preview-format"]').forEach(function (input) {
-    input.addEventListener("change", function () {
-      var timed = input.value === "timed";
-      document.querySelectorAll(".preview-time").forEach(function (time) { time.hidden = !timed; });
-      document.getElementById("preview-passages").classList.toggle("timed", timed);
-    });
+  // Reveal on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) en.target.classList.add("in"); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  /* ===== the demo: a seekbar getting chopped, on loop ===== */
+  var CHAPTERS = [
+    { t: "0:00",    nm: "Cold open, a $14B traffic jam", w: 9,  len: "12:40" },
+    { t: "12:40",   nm: "Anatomy of a container ship",    w: 17, len: "23:05" },
+    { t: "35:45",   nm: "Why ports are the bottleneck",   w: 22, len: "28:12" },
+    { t: "1:03:57", nm: "The crane operator's view",      w: 15, len: "19:48" },
+    { t: "1:23:45", nm: "Automation vs the unions",       w: 20, len: "26:30" },
+    { t: "1:50:15", nm: "What breaks next",               w: 17, len: "23:52" }
+  ];
+  var player = document.getElementById("demo");
+  var track = document.getElementById("track");
+  var list = document.getElementById("chaplist");
+  var chip = document.getElementById("chip");
+  var playhead = document.getElementById("playhead");
+  var stage = document.getElementById("stagelabel");
+  if (!player) return;
+
+  // build segments + rows
+  CHAPTERS.forEach(function (c, i) {
+    var seg = document.createElement("div");
+    seg.className = "seg"; seg.style.setProperty("--w", c.w);
+    seg.innerHTML = '<div class="fill"></div>';
+    track.appendChild(seg);
+    var row = document.createElement("div");
+    row.className = "chaprow"; row.style.transitionDelay = (i * 70) + "ms";
+    row.innerHTML = '<span class="ts">' + c.t + '</span><span class="nm">' + c.nm + '</span><span class="len">' + c.len + '</span>';
+    list.appendChild(row);
   });
+  var rows = list.querySelectorAll(".chaprow");
+  var fills = track.querySelectorAll(".fill");
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setStage(txt) { stage.textContent = txt; }
+
+  function cycle() {
+    // phase 0: reset, one grey bar
+    player.className = "player";
+    rows.forEach(function (r) { r.classList.remove("active"); });
+    fills.forEach(function (f) { f.style.width = "0%"; });
+    chip.classList.remove("show");
+    playhead.style.left = "4%";
+    setStage("a 2-hour video with no chapters");
+
+    // phase 1: press chapterize
+    setTimeout(function () {
+      player.classList.add("pressed", "thinking");
+      setStage("reading the transcript…");
+    }, 1800);
+
+    // phase 2: chop sweep
+    setTimeout(function () {
+      player.classList.remove("pressed");
+      player.classList.add("chopping");
+    }, 3200);
+
+    // phase 3: segments split + list reveals
+    setTimeout(function () {
+      player.classList.remove("thinking", "chopping");
+      player.classList.add("chopped", "listed");
+      setStage("6 chapters, built from the transcript");
+    }, 4400);
+
+    // phase 4: "click" chapter 3, playhead jumps, chip shows
+    setTimeout(function () {
+      rows[2].classList.add("active");
+      chip.style.left = "44%";
+      chip.classList.add("show");
+      playhead.style.left = "44%";
+      player.classList.add("playing");
+      fills[2].style.transition = "width 3.5s linear";
+      fills[2].style.width = "38%";
+      setStage("jump straight to the part you came for");
+    }, 6200);
+
+    // phase 5: brief hold, then loop
+    setTimeout(function () {
+      fills[2].style.transition = "none";
+      cycle();
+    }, 11500);
+  }
+
+  if (reduced) {
+    // static final state for reduced motion
+    player.classList.add("chopped", "listed", "playing");
+    rows[2].classList.add("active");
+    playhead.style.left = "44%";
+    setStage("6 chapters, built from the transcript");
+  } else {
+    cycle();
+  }
 })();
 </script>
 </body>

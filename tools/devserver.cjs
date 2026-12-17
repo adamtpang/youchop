@@ -41,6 +41,7 @@ const server = http.createServer(async (req, res) => {
 
   if (p === "/") p = "/index.html";
   if (p === "/extract") p = "/extract.html";
+  if (p === "/chop") p = "/chop.html";
   if (p === "/creators") p = "/creators.html";
   const file = path.join(ROOT, p);
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
